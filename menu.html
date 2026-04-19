@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEats | Our Menu</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading Menu</div>
+        </div>
+    </div>
+
+    <!-- DARK MODE TOGGLE -->
+    <button id="darkModeToggle" class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>Campus<span style="color: #FFB703;">Eats</span></h2>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="about.html">About</a>
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="cart-count" id="cartCountNav">0</span>
+                </a>
+                <div id="authLinks"></div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="menu-header">
+        <div class="menu-header-overlay"></div>
+        <div class="menu-header-content">
+            <h1>Our <span style="color: #FFB703;">Menu</span></h1>
+            <p>Freshly prepared with love, delivered with speed</p>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="container">
+            <!-- SEARCH BAR -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search for your favorite food... (e.g., Biryani, Dosa, Pizza)" onkeyup="searchFood()">
+                    <button class="search-clear" id="searchClear" onclick="clearSearch()" style="display: none;">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+                <div class="search-results-count" id="searchResultsCount"></div>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="veg">Veg 🥬</button>
+                <button class="filter-btn" data-filter="nonveg">Non-Veg 🍗</button>
+                <button class="filter-btn" data-filter="beverages">Beverages 🥤</button>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Time Alert Modal -->
+    <div class="order-alert" id="orderAlert">
+        <div class="alert-content">
+            <i class="fas fa-clock"></i>
+            <h3>Ordering Currently Closed</h3>
+            <p id="alertMessage">Food orders are accepted only between 8:00 AM and 10:00 PM</p>
+            <button onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- Add to Cart Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Added to cart!</span>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Campus<span style="color: #FFB703;">Eats</span></h3>
+                <p>Fresh food delivered fast across campus.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Operating Hours</h4>
+                <p>⏰ 8:00 AM - 10:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CampusEats - All Rights Reserved | Designed with <i class="fas fa-heart" style="color: #FFB703;"></i> for Campus</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files - ORDER MATTERS! -->
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/order.js"></script>
+    
+    <script>
+        // Function to update navbar based on login status
+        function updateAuthLinks() {
+            const authLinks = document.getElementById('authLinks');
+            if (!authLinks) return;
+            
+            if (typeof window.isLoggedIn !== 'function') {
+                authLinks.innerHTML = `<a href="login.html" class="nav-login-btn">Login</a>`;
+                return;
+            }
+            
+            const isLoggedIn = window.isLoggedIn();
+            
+            if (isLoggedIn) {
+                const user = typeof window.getCurrentUser === 'function' ? window.getCurrentUser() : null;
+                const displayName = user ? (user.fullname ? user.fullname.split(' ')[0] : 'Profile') : 'Profile';
+                authLinks.innerHTML = `
+                    <a href="profile.html" class="profile-link" style="color: white; text-decoration: none; padding: 0.5rem 1rem;">
+                        <i class="fas fa-user-circle"></i> ${displayName}
+                    </a>
+                    <a href="#" onclick="logout(); return false;" class="nav-logout-btn" style="background: #ff6b6b; color: white; padding: 0.5rem 1.5rem; border-radius: 50px; margin-left: 0.5rem; text-decoration: none;">
+                        Logout
+                    </a>
+                `;
+            } else {
+                authLinks.innerHTML = `<a href="login.html" class="nav-login-btn" style="background: #FFB703; color: #1F2937; padding: 0.5rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600;">Login</a>`;
+            }
+        }
+        
+        // Hide loader
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                setTimeout(() => {
+                    loader.classList.add('fade-out');
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                    }, 500);
+                }, 500);
+            }
+            
+            // Update auth links after page loads
+            setTimeout(() => {
+                updateAuthLinks();
+                if (typeof window.updateCartCountBadge === 'function') {
+                    window.updateCartCountBadge();
+                }
+            }, 500);
+        });
+        
+        // Search functionality
+        function searchFood() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('searchClear');
+            const menuItems = document.querySelectorAll('#menuGrid .dish-card');
+            const resultsCount = document.getElementById('searchResultsCount');
+            
+            let visibleCount = 0;
+            
+            menuItems.forEach(item => {
+                const itemName = item.querySelector('.dish-name').innerText.toLowerCase();
+                const itemDesc = item.querySelector('.dish-info')?.innerText.toLowerCase() || '';
+                
+                if (searchTerm === '' || itemName.includes(searchTerm) || itemDesc.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                    item.style.animation = 'none';
+                    setTimeout(() => {
+                        item.style.animation = 'fadeUp 0.5s ease forwards';
+                    }, 10);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            if (clearBtn) {
+                clearBtn.style.display = searchTerm.length > 0 ? 'flex' : 'none';
+            }
+            
+            if (resultsCount) {
+                if (searchTerm.length > 0) {
+                    resultsCount.innerHTML = `Found ${visibleCount} item${visibleCount !== 1 ? 's' : ''} for "${searchTerm}"`;
+                    resultsCount.style.display = 'block';
+                } else {
+                    resultsCount.style.display = 'none';
+                }
+            }
+        }
+        
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchFood();
+            document.getElementById('searchInput').focus();
+        }
+        
+        function animateAddToCart(button) {
+            const originalHTML = button.innerHTML;
+            button.innerHTML = '<span class="btn-text">Added!</span><span class="btn-icon">✅</span>';
+            button.style.background = '#2A9D8F';
+            button.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.style.background = '';
+                button.style.transform = 'scale(1)';
+            }, 800);
+        }
+        
+        // Mobile navigation
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        window.searchFood = searchFood;
+        window.clearSearch = clearSearch;
+        window.animateAddToCart = animateAddToCart;
+    </script>
+</body>
+</html>

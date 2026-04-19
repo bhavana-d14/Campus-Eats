@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEats | My Profile</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/profile.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading Profile</div>
+        </div>
+    </div>
+
+    <button id="darkModeToggle" class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>Campus<span style="color: #FFB703;">Eats</span></h2>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About</a>
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="cart-count" id="cartCountNav">0</span>
+                </a>
+                <div id="authLinks"></div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="profile-header">
+        <div class="profile-header-overlay"></div>
+        <div class="profile-header-content">
+            <h1>My <span style="color: #FFB703;">Profile</span></h1>
+            <p>Manage your account and view order history</p>
+        </div>
+    </section>
+
+    <section class="profile-section">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <div class="avatar-circle" id="avatarInitial">JD</div>
+                    <h3 id="profileName">John Doe</h3>
+                    <p id="profileEmail">john@example.com</p>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-menu-btn active" data-tab="info">
+                        <i class="fas fa-user"></i> Personal Info
+                    </button>
+                    <button class="profile-menu-btn" data-tab="orders">
+                        <i class="fas fa-history"></i> Order History
+                    </button>
+                    <button class="profile-menu-btn" data-tab="security">
+                        <i class="fas fa-shield-alt"></i> Security
+                    </button>
+                    <button class="profile-menu-btn" data-tab="address">
+                        <i class="fas fa-map-marker-alt"></i> Delivery Address
+                    </button>
+                </div>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-tab active" id="infoTab">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="editFullname" class="profile-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="editEmail" class="profile-input" disabled>
+                                <small>Email cannot be changed</small>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="editPhone" class="profile-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <select id="editDepartment" class="profile-input">
+                                    <option>Computer Science</option>
+                                    <option>Electronics</option>
+                                    <option>Mechanical</option>
+                                    <option>Civil</option>
+                                    <option>Biotechnology</option>
+                                    <option>MBA</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hostel/Building</label>
+                                <input type="text" id="editHostel" class="profile-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Member Since</label>
+                                <input type="text" id="memberSince" class="profile-input" disabled>
+                            </div>
+                        </div>
+                        <button type="submit" class="save-profile-btn">Save Changes</button>
+                    </form>
+                </div>
+                
+                <div class="profile-tab" id="ordersTab">
+                    <h2><i class="fas fa-history"></i> Order History</h2>
+                    <div id="orderHistoryList" class="order-history-list"></div>
+                </div>
+                
+                <div class="profile-tab" id="securityTab">
+                    <h2><i class="fas fa-shield-alt"></i> Security Settings</h2>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="currentPassword" class="profile-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="newPassword" class="profile-input" required>
+                            <small>Minimum 6 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" class="profile-input" required>
+                        </div>
+                        <button type="submit" class="save-profile-btn">Update Password</button>
+                    </form>
+                </div>
+                
+                <div class="profile-tab" id="addressTab">
+                    <h2><i class="fas fa-map-marker-alt"></i> Delivery Address</h2>
+                    <form id="addressForm">
+                        <div class="form-group">
+                            <label>Default Delivery Location</label>
+                            <select id="defaultAddress" class="profile-input">
+                                <option value="Main Canteen">Main Canteen</option>
+                                <option value="Hostel A">Hostel A</option>
+                                <option value="Hostel B">Hostel B</option>
+                                <option value="Library">Library</option>
+                                <option value="Academic Block">Academic Block</option>
+                                <option value="Sports Complex">Sports Complex</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Room/Building Details</label>
+                            <input type="text" id="addressDetails" class="profile-input" placeholder="Room No., Floor, Building Name">
+                        </div>
+                        <button type="submit" class="save-profile-btn">Save Address</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Campus<span style="color: #FFB703;">Eats</span></h3>
+                <p>Fresh food delivered fast across campus.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Operating Hours</h4>
+                <p>⏰ 8:00 AM - 10:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CampusEats - All Rights Reserved | Designed with <i class="fas fa-heart" style="color: #FFB703;"></i> for Campus</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span></span>
+    </div>
+
+    <!-- JavaScript Files - ORDER MATTERS! -->
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/profile.js"></script>
+    
+    <script>
+        function updateAuthLinks() {
+            const authLinks = document.getElementById('authLinks');
+            if (!authLinks) return;
+            
+            if (typeof window.isLoggedIn !== 'function') {
+                authLinks.innerHTML = `<a href="login.html" class="nav-login-btn">Login</a>`;
+                return;
+            }
+            
+            const isLoggedIn = window.isLoggedIn();
+            
+            if (isLoggedIn) {
+                const user = typeof window.getCurrentUser === 'function' ? window.getCurrentUser() : null;
+                const displayName = user ? (user.fullname ? user.fullname.split(' ')[0] : 'Profile') : 'Profile';
+                authLinks.innerHTML = `
+                    <a href="profile.html" class="profile-link" style="color: white; text-decoration: none; padding: 0.5rem 1rem;">
+                        <i class="fas fa-user-circle"></i> ${displayName}
+                    </a>
+                    <a href="#" onclick="logout(); return false;" class="nav-logout-btn" style="background: #ff6b6b; color: white; padding: 0.5rem 1.5rem; border-radius: 50px; margin-left: 0.5rem; text-decoration: none;">
+                        Logout
+                    </a>
+                `;
+            } else {
+                authLinks.innerHTML = `<a href="login.html" class="nav-login-btn" style="background: #FFB703; color: #1F2937; padding: 0.5rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600;">Login</a>`;
+            }
+        }
+        
+        // Check if user is logged in, if not redirect to login
+        setTimeout(() => {
+            if (typeof window.isLoggedIn === 'function' && !window.isLoggedIn()) {
+                window.location.href = 'login.html';
+            }
+            updateAuthLinks();
+            if (typeof window.updateCartCountBadge === 'function') {
+                window.updateCartCountBadge();
+            }
+        }, 500);
+        
+        // Hide loader
+        const loader = document.getElementById('loader');
+        if (loader) {
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 500);
+        }
+        
+        // Mobile navigation
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
